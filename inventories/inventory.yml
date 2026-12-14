@@ -1,0 +1,16 @@
+---
+all:
+  children:
+    iosxe:
+      vars:
+        ansible_network_os: cisco.ios.ios
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_user: "{{ lookup('env', 'CISCO_USERNAME') }}"
+        ansible_password: "{{ lookup('env', 'CISCO_PASSWORD') }}"
+      hosts:
+        cat8k:
+          ansible_host: devnetsandboxiosxec8k.cisco.com
+          ansible_port: 22
+        cat9k:
+          ansible_host: devnetsandboxiosxec9k.cisco.com
+          ansible_port: 22

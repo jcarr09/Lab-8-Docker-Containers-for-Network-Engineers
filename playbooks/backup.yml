@@ -1,0 +1,17 @@
+---
+- name: Back up Cisco running configurations
+  hosts: iosxe
+  gather_facts: false
+
+  tasks:
+    - name: Collect running configuration
+      cisco.ios.ios_command:
+        commands:
+          - show running-config
+      register: running_config
+
+    - name: Save configuration backup
+      ansible.builtin.copy:
+        content: "{{ running_config.stdout[0] }}"
+        dest: "/app/data/backups/{{ inventory_hostname }}_running_config.txt"
+      delegate_to: localhost
